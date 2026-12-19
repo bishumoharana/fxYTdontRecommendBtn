@@ -1,37 +1,160 @@
-/* "Don't Recommend Channel" button */
-.custom-dont-recommend {
-  background: none;
-  border: none;
+/* YouTube Don't Recommend Channel Button v3.0 */
+
+.fx-yt-drc-player-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 100%;
   color: #fff;
-  font-size: 16px;
-  padding: 5px;
-  cursor: pointer;
-  opacity: 0.8;
-  transition: opacity 0.2s ease;
-  margin-top: 8px;
-  display: block;
-}
-
-.custom-dont-recommend:hover {
-  opacity: 1;
-  color: #ff0000;
-}
-
-/* "Not Interested" button */
-.custom-not-interested {
-  background: none;
+  opacity: 0.9;
+  background: transparent;
   border: none;
-  color: #fff;
-  font-size: 16px;
-  padding: 5px;
+  padding: 0;
   cursor: pointer;
-  opacity: 0.8;
-  transition: opacity 0.2s ease;
-  margin-top: 8px;
-  display: block;
+  vertical-align: top;
+  transition: opacity 0.15s ease;
 }
 
-.custom-not-interested:hover {
+.fx-yt-drc-player-btn:hover,
+.fx-yt-drc-player-btn:focus-visible {
   opacity: 1;
-  color: #ff0000;
+}
+
+.fx-yt-drc-player-btn svg {
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+
+/* Fullscreen-safe Confirm popover mounted inside #movie_player */
+.fx-yt-drc-popover {
+  position: absolute;
+  right: 60px;
+  bottom: 58px;
+  z-index: 2020;
+  width: 270px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(28, 28, 28, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  color: #f1f1f1;
+  font-family: "YouTube Noto", Roboto, Arial, sans-serif;
+  text-align: left;
+  backdrop-filter: blur(8px);
+}
+
+.fx-yt-drc-popover-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #fff;
+}
+
+.fx-yt-drc-popover-desc {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #c8c8c8;
+  margin-bottom: 12px;
+  word-break: break-word;
+}
+
+.fx-yt-drc-popover-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.fx-yt-drc-btn {
+  border: none;
+  border-radius: 18px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.fx-yt-drc-btn-cancel {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f1f1f1;
+}
+
+.fx-yt-drc-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.fx-yt-drc-btn-confirm {
+  background: #f1f1f1;
+  color: #0f0f0f;
+}
+
+.fx-yt-drc-btn-confirm:hover {
+  background: #ffffff;
+}
+
+/* Fullscreen-safe Undo toast mounted inside #movie_player */
+.fx-yt-drc-toast {
+  position: absolute;
+  left: 16px;
+  bottom: 62px;
+  z-index: 2020;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(420px, calc(100% - 32px));
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(28, 28, 28, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  color: #f1f1f1;
+  font-family: "YouTube Noto", Roboto, Arial, sans-serif;
+  font-size: 13px;
+}
+
+.fx-yt-drc-toast-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fx-yt-drc-toast-undo {
+  border: none;
+  background: transparent;
+  color: #3ea6ff;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 2px 4px;
+  flex-shrink: 0;
+}
+
+.fx-yt-drc-toast-undo:hover {
+  text-decoration: underline;
+}
+
+/* Optional subtle monochrome thumbnail button (disabled by default) */
+.fx-yt-drc-thumb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--yt-spec-icon-inactive, #aaa);
+  opacity: 0.65;
+  padding: 4px;
+  cursor: pointer;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.fx-yt-drc-thumb-btn:hover {
+  opacity: 1;
+  color: var(--yt-spec-text-primary, #fff);
+}
+
+/* Local feed hiding */
+.fx-yt-drc-hidden {
+  display: none !important;
 }

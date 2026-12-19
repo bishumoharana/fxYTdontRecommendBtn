@@ -1,96 +1,31 @@
-# fxYTdontRecommendBtn
+# fxYTdontRecommendBtn (v3.0)
 
----
+A Firefox Manifest V3 extension that adds a clean, monochrome **"Don't Recommend Channel"** button directly inside the YouTube watch-page video player (`#movie_player .ytp-right-controls`), with a Fullscreen-safe Confirm popover, Undo toast, real InnerTube feedback syncing, and local feed hiding.
 
-# YouTube Don't Recommend Channel Button Extension
+## What's New in v3.0
 
-A Firefox extension that adds a custom "Don't Recommend Channel" button to YouTube video cards, making it easier to block unwanted channels from your recommendations.
+- **Firefox Manifest V3** (`strict_min_version: "128.0"`) with minimal permissions (`storage` + `https://www.youtube.com/*`).
+- **Watch-page player button**: Native-blending monochrome white SVG button placed left of the Settings gear icon in `.ytp-right-controls`.
+- **Fullscreen-safe Confirm popover & Undo toast**: Mounted inside `#movie_player` so they work in Default, Theater, and Fullscreen modes without toggling play/pause.
+- **Real YouTube feedback syncing**: `page-bridge.js` (MAIN world) passively harvests real "Don't recommend channel" `feedbackToken` values from `/youtubei/v1/browse`, `/youtubei/v1/next`, `/youtubei/v1/search`, and `ytInitialData` across both legacy (`videoRenderer`, `compactVideoRenderer`) and modern (`lockupViewModel`, `listItemViewModel`) payloads, then posts `/youtubei/v1/feedback` using `ytcfg` and `SAPISIDHASH`.
+- **Local blocklist & deferred auto-sync**: Immediately hides blocked channels across feeds and optionally syncs them with YouTube when a feedback token later appears.
+- **Popup settings & backup**: Dark-mode toolbar popup with toggles (player button, confirm prompt, auto-sync, optional subtle monochrome thumbnail button), blocked channels list with Unblock and sync status, and JSON Export/Import.
+- **No more cluttered red emojis** by default.
 
----
+## Installation (Temporary Add-on)
 
-## Features
+1. Open Firefox and navigate to `about:debugging`.
+2. Click **This Firefox**.
+3. Click **Load Temporary Add-on...** and select `manifest.json` from this repository.
 
-- Adds a 🚫 button to every YouTube video card (homepage, search results, recommendations).
-- Clicking the button mimics the "Don't Recommend Channel" action from YouTube’s three-dot menu.
-- Works seamlessly with YouTube’s dynamic content loading (infinite scroll).
+## Development & Tests
 
----
+Run the unit tests for token harvesting (Node.js 18+):
 
-## Installation
-
-### Prerequisites
-- Firefox browser.
-
-### Steps
-1. **Download the Extension**:
-   - Clone this repository or download the ZIP file.
-   ```
-   git clone https://github.com/your-username/youtube-dont-recommend-button.git
-   ```
-
-2. **Load the Extension in Firefox**:
-   - Open Firefox and go to `about:debugging`.
-   - Click **"This Firefox"** in the sidebar.
-   - Click **"Load Temporary Add-on"**.
-   - Select the `manifest.json` file from the downloaded repository.
-
-3. **Use the Extension**:
-   - Go to YouTube and browse videos.
-   - You’ll see a 🚫 button next to the three-dot menu (`⋮`) on each video card.
-   - Click the button to block the channel from your recommendations.
-
----
-
-## How It Works
-
-The extension injects a custom button into YouTube’s video cards using a **content script**. When clicked, it:
-1. Opens the three-dot menu (`⋮`) programmatically.
-2. Clicks the "Don't Recommend Channel" option in the menu.
-
-The extension uses a **MutationObserver** to handle YouTube’s dynamic content loading (e.g., infinite scroll).
-
----
-
-## Files
-
-- **`manifest.json`**: Metadata and permissions for the extension.
-- **`content.js`**: Injects the custom button and handles the click event.
-- **`styles.css`**: Styles for the custom button.
-- **`README.md`**: This file.
-
----
-
-## Contributing
-
-Contributions are welcome! Here’s how you can help:
-
-1. **Report Issues**:
-   - If you find a bug or have a feature request, open an issue on GitHub.
-
-2. **Submit Pull Requests**:
-   - Fork the repository.
-   - Make your changes.
-   - Submit a pull request with a detailed description of your changes.
-
----
+```bash
+node --test tests/harvest.test.mjs
+```
 
 ## License
 
-This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
-
----
-
-## Acknowledgments
-
-- Inspired by YouTube’s native "Don't Recommend Channel" feature.
-- Built using the [WebExtensions API](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions).
-
----
-
-## Screenshots
-
-![Example of the custom button on a YouTube video card](screenshot.png)
-
----
-
-Let me know if you’d like to add or modify anything in the README! 🚀
+This project is licensed under the [MIT License](LICENSE).

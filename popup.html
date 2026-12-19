@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Don't Recommend</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <img src="icons/icon.svg" alt="" class="logo" width="20" height="20" />
+    <h1>YT Don't Recommend</h1>
+    <span class="version">v3.0</span>
+  </header>
+
+  <section class="section">
+    <h2 class="section-title">Settings</h2>
+    <label class="toggle-row">
+      <span>Watch-page player button</span>
+      <input type="checkbox" id="opt-player-btn" />
+    </label>
+    <label class="toggle-row">
+      <span>Confirm before blocking</span>
+      <input type="checkbox" id="opt-confirm" />
+    </label>
+    <label class="toggle-row">
+      <span>Auto-sync when token appears</span>
+      <input type="checkbox" id="opt-auto-sync" />
+    </label>
+    <label class="toggle-row">
+      <span>Subtle thumbnail button</span>
+      <input type="checkbox" id="opt-thumb-btn" />
+    </label>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">Blocked Channels (<span id="blocked-count">0</span>)</h2>
+    </div>
+    <ul id="blocked-list" class="blocked-list"></ul>
+    <p id="empty-state" class="empty-state">No channels blocked yet.</p>
+  </section>
+
+  <footer class="footer">
+    <button type="button" id="btn-export" class="footer-btn">Export JSON</button>
+    <button type="button" id="btn-import" class="footer-btn">Import JSON</button>
+    <input type="file" id="import-file" accept="application/json" hidden />
+  </footer>
+
+  <p id="status-msg" class="status-msg" role="status"></p>
+  <script src="popup.js"></script>
+</body>
+</html>
