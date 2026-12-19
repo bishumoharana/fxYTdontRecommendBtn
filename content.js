@@ -16,7 +16,7 @@
     showPlayerButton: true,
     confirmPrompt: true,
     autoSync: true,
-    showThumbnailButton: false
+    showThumbnailButton: true
   };
 
   const PLAYER_BTN_ID = 'fx-yt-drc-player-btn';
@@ -404,7 +404,7 @@
 
   function updateThumbnailButtons() {
     const cards = document.querySelectorAll(
-      'ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer'
+      'ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, yt-lockup-view-model'
     );
     cards.forEach((card) => {
       const existing = card.querySelector('.fx-yt-drc-thumb-btn');
@@ -414,7 +414,9 @@
       }
       if (existing) return;
 
-      const host = card.querySelector('#menu, ytd-menu-renderer');
+      const host = card.querySelector(
+        '#menu, ytd-menu-renderer, .yt-lockup-metadata-view-model__menu-button, yt-lockup-metadata-view-model button[aria-label]'
+      );
       if (!host || !host.parentNode) return;
 
       const btn = document.createElement('button');
@@ -428,7 +430,7 @@
         const meta = extractCardMeta(card);
         await blockChannelAction(meta);
       });
-      host.parentNode.insertBefore(btn, host.nextSibling);
+      host.parentNode.insertBefore(btn, host);
     });
   }
 

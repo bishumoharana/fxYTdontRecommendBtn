@@ -10,7 +10,7 @@
     showPlayerButton: true,
     confirmPrompt: true,
     autoSync: true,
-    showThumbnailButton: false
+    showThumbnailButton: true
   };
 
   const optPlayerBtn = document.getElementById('opt-player-btn');
